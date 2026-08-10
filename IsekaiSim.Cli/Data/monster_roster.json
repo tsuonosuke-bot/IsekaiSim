@@ -1,0 +1,1367 @@
+{
+  "_source": "airpg origin/main : GuildSimulator.Game/Data/enemies.json",
+  "_note": "Guild Simulator から移入した戦闘上の姿。speciesId で生態系の個体群に紐づく。caste を持つものは種ではなく、その地域の個体数が minRegionPopulation を超えたときに群れの中に現れる階級。遭遇層を作るときにここを読む。",
+  "monsters": [
+    {
+      "id": "enemy_slime",
+      "name": "スライム",
+      "speciesId": "slime",
+      "exp": 4,
+      "threat": 1,
+      "stats": {
+        "vitality": 4,
+        "mental": 1,
+        "strength": 3,
+        "agility": 1,
+        "intelligence": 0,
+        "constitution": 4
+      },
+      "naturalAttack": {
+        "damageDice": "1d2",
+        "av": 2,
+        "pv": 3,
+        "mav": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_slime_acid",
+      "name": "アシッドスライム",
+      "speciesId": "slime",
+      "caste": "アシッド",
+      "minRegionPopulation": 200000,
+      "exp": 9,
+      "threat": 2,
+      "stats": {
+        "vitality": 5,
+        "mental": 1,
+        "strength": 8,
+        "agility": 4,
+        "intelligence": 0,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "damageDice": "1d4",
+        "av": 4,
+        "pv": 4,
+        "mav": 4
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_acidBody"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_raven",
+      "name": "大鴉",
+      "speciesId": "great_raven",
+      "exp": 5,
+      "threat": 1,
+      "stats": {
+        "vitality": 2,
+        "mental": 2,
+        "strength": 4,
+        "agility": 12,
+        "intelligence": 0,
+        "constitution": 1
+      },
+      "naturalAttack": {
+        "damageDice": "1d4",
+        "pv": 2
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_flight"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_horned_rabbit",
+      "name": "角兎",
+      "speciesId": "horned_hare",
+      "exp": 4,
+      "threat": 1,
+      "stats": {
+        "vitality": 2,
+        "mental": 1,
+        "strength": 5,
+        "agility": 9,
+        "intelligence": 0,
+        "constitution": 2
+      },
+      "naturalAttack": {
+        "damageDice": "1d4+1",
+        "pv": 4
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_killer_bee",
+      "name": "殺人蜂",
+      "speciesId": "killer_bee",
+      "exp": 6,
+      "threat": 1,
+      "stats": {
+        "vitality": 1,
+        "mental": 1,
+        "strength": 4,
+        "agility": 14,
+        "intelligence": 0,
+        "constitution": 1
+      },
+      "naturalAttack": {
+        "damageDice": "1d3",
+        "pv": 5
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_flight",
+        "skill_swarm"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin",
+      "name": "ゴブリン",
+      "speciesId": "goblin",
+      "exp": 5,
+      "threat": 1,
+      "stats": {
+        "vitality": 3,
+        "mental": 3,
+        "strength": 5,
+        "agility": 5,
+        "intelligence": 2,
+        "constitution": 2
+      },
+      "naturalAttack": {
+        "damageDice": "1d2",
+        "pv": 2
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin_stray",
+      "name": "はぐれゴブリン",
+      "speciesId": "goblin",
+      "caste": "はぐれ",
+      "minRegionPopulation": 0,
+      "exp": 3,
+      "threat": 1,
+      "stats": {
+        "vitality": 2,
+        "mental": 1,
+        "strength": 3,
+        "agility": 4,
+        "intelligence": 1,
+        "constitution": 1
+      },
+      "naturalAttack": {
+        "damageDice": "1d3",
+        "pv": 2
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin_thrower",
+      "name": "ゴブリン投擲兵",
+      "speciesId": "goblin",
+      "caste": "投擲兵",
+      "minRegionPopulation": 3000,
+      "exp": 6,
+      "threat": 1,
+      "stats": {
+        "vitality": 3,
+        "mental": 3,
+        "strength": 5,
+        "agility": 8,
+        "intelligence": 1,
+        "constitution": 2
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_sling_01",
+      "armorId": "",
+      "skillIds": [
+        "skill_bowMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin_soldier",
+      "name": "ゴブリン兵士",
+      "speciesId": "goblin",
+      "caste": "兵士",
+      "minRegionPopulation": 8000,
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 5,
+        "mental": 3,
+        "strength": 9,
+        "agility": 7,
+        "intelligence": 2,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_sword_01",
+      "armorId": "eq_leather_01",
+      "skillIds": [
+        "skill_swordMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin_heavy",
+      "name": "ゴブリン重装歩兵",
+      "speciesId": "goblin",
+      "caste": "重装歩兵",
+      "minRegionPopulation": 18000,
+      "exp": 18,
+      "threat": 4,
+      "stats": {
+        "vitality": 8,
+        "mental": 4,
+        "strength": 11,
+        "agility": 4,
+        "intelligence": 2,
+        "constitution": 10
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_sword_02",
+      "armorId": "eq_plate_01",
+      "skillIds": [
+        "skill_swordMastery_lv2",
+        "skill_ironWall"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin_captain",
+      "name": "ゴブリン隊長",
+      "speciesId": "goblin",
+      "caste": "隊長",
+      "minRegionPopulation": 25000,
+      "exp": 20,
+      "threat": 4,
+      "stats": {
+        "vitality": 7,
+        "mental": 5,
+        "strength": 10,
+        "agility": 6,
+        "intelligence": 3,
+        "constitution": 7
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_axe_02",
+      "armorId": "eq_chain_01",
+      "skillIds": [
+        "skill_axeMastery_lv2",
+        "skill_battleCry_lv1"
+      ],
+      "dropTable": [
+        {
+          "type": 4,
+          "consumableId": "item_courage_incense",
+          "chance": 0.08,
+          "quantity": 1,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "enemy_goblin_archer",
+      "name": "ゴブリン射手",
+      "speciesId": "goblin",
+      "caste": "射手",
+      "minRegionPopulation": 5000,
+      "exp": 8,
+      "threat": 2,
+      "stats": {
+        "vitality": 3,
+        "mental": 3,
+        "strength": 6,
+        "agility": 7,
+        "intelligence": 2,
+        "constitution": 5
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_bow_01",
+      "armorId": "eq_leather_01",
+      "skillIds": [
+        "skill_bowMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin_mage",
+      "name": "ゴブリン魔導士",
+      "speciesId": "goblin",
+      "caste": "魔導士",
+      "minRegionPopulation": 12000,
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 3,
+        "mental": 6,
+        "strength": 3,
+        "agility": 8,
+        "intelligence": 8,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "av": 1,
+        "pv": 4,
+        "mav": 1
+      },
+      "weaponId": "eq_fire_01",
+      "armorId": "eq_cloth_01",
+      "skillIds": [
+        "skill_fireMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_goblin_chief",
+      "name": "ゴブリン頭目",
+      "speciesId": "goblin",
+      "caste": "頭目",
+      "minRegionPopulation": 40000,
+      "exp": 22,
+      "threat": 4,
+      "stats": {
+        "vitality": 8,
+        "mental": 5,
+        "strength": 10,
+        "agility": 6,
+        "intelligence": 3,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_axe_01",
+      "armorId": "eq_leather_01",
+      "skillIds": [
+        "skill_axeMastery_lv2",
+        "skill_battleCry_lv1"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_forest_wolf",
+      "name": "ルプス",
+      "speciesId": "forest_wolf",
+      "exp": 6,
+      "threat": 1,
+      "stats": {
+        "vitality": 4,
+        "mental": 2,
+        "strength": 7,
+        "agility": 9,
+        "intelligence": 1,
+        "constitution": 4
+      },
+      "naturalAttack": {
+        "damageDice": "1d3",
+        "av": 2,
+        "pv": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_beastFang"
+      ],
+      "dropTable": [
+        {
+          "type": 1,
+          "equipmentId": "eq_drop_fang",
+          "chance": 0.035,
+          "quantity": 1,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "enemy_mage_wolf",
+      "name": "メイジルプス",
+      "speciesId": "forest_wolf",
+      "caste": "メイジ",
+      "minRegionPopulation": 3000,
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 5,
+        "strength": 6,
+        "agility": 8,
+        "intelligence": 9,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "attackKind": "Magic",
+        "damageDice": "1d4",
+        "av": 2,
+        "pv": 3,
+        "mav": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_arcaneFang"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_poison_fang",
+      "name": "ルプス＝ポイズンファング",
+      "speciesId": "forest_wolf",
+      "caste": "ポイズンファング",
+      "minRegionPopulation": 6000,
+      "exp": 16,
+      "threat": 3,
+      "stats": {
+        "vitality": 7,
+        "mental": 4,
+        "strength": 11,
+        "agility": 9,
+        "intelligence": 3,
+        "constitution": 8
+      },
+      "naturalAttack": {
+        "damageDice": "1d6",
+        "av": 3,
+        "pv": 4,
+        "mav": 1
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_venomFang_lv2",
+        "skill_beastFang"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_giant_spider",
+      "name": "マルフィサ",
+      "speciesId": "giant_spider",
+      "exp": 6,
+      "threat": 1,
+      "stats": {
+        "vitality": 3,
+        "mental": 2,
+        "strength": 6,
+        "agility": 7,
+        "intelligence": 1,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "damageDice": "1d2+1",
+        "av": 2,
+        "pv": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_poison_spider",
+      "name": "ポイズンマルフィサ",
+      "speciesId": "giant_spider",
+      "caste": "ポイズン",
+      "minRegionPopulation": 20000,
+      "exp": 9,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 2,
+        "strength": 8,
+        "agility": 7,
+        "intelligence": 1,
+        "constitution": 7
+      },
+      "naturalAttack": {
+        "damageDice": "1d3",
+        "av": 3,
+        "pv": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_venomFang_lv1"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_treant",
+      "name": "老樹人",
+      "speciesId": "treant",
+      "exp": 16,
+      "threat": 4,
+      "stats": {
+        "vitality": 12,
+        "mental": 4,
+        "strength": 8,
+        "agility": 1,
+        "intelligence": 2,
+        "constitution": 12
+      },
+      "naturalAttack": {
+        "damageDice": "1d8",
+        "av": 5,
+        "pv": 5,
+        "mav": 2
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_toughBody_lv3"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_kernos",
+      "name": "ケルノス",
+      "speciesId": "kernos",
+      "exp": 30,
+      "threat": 5,
+      "stats": {
+        "vitality": 10,
+        "mental": 4,
+        "strength": 12,
+        "agility": 5,
+        "intelligence": 2,
+        "constitution": 10
+      },
+      "naturalAttack": {
+        "av": 2,
+        "pv": 6
+      },
+      "weaponId": "eq_axe_01",
+      "armorId": "",
+      "skillIds": [
+        "skill_axeMastery_lv2",
+        "skill_battleCry_lv1"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_kernos_beast",
+      "name": "ケルノスビースト",
+      "speciesId": "kernos",
+      "caste": "ビースト",
+      "minRegionPopulation": 300,
+      "exp": 45,
+      "threat": 7,
+      "stats": {
+        "vitality": 16,
+        "mental": 2,
+        "strength": 18,
+        "agility": 3,
+        "intelligence": 1,
+        "constitution": 14
+      },
+      "naturalAttack": {
+        "damageDice": "2d8",
+        "av": 4,
+        "pv": 8
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_berserk_lv2",
+        "skill_toughBody_lv3"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_ranpos",
+      "name": "ランポス",
+      "speciesId": "ranpos",
+      "exp": 9,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 3,
+        "strength": 9,
+        "agility": 9,
+        "intelligence": 2,
+        "constitution": 5
+      },
+      "naturalAttack": {
+        "damageDice": "1d4",
+        "av": 2,
+        "pv": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_beastFang",
+        "skill_swarm"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_ranpos_alpha",
+      "name": "ランポス・アルファ",
+      "speciesId": "ranpos",
+      "caste": "アルファ",
+      "minRegionPopulation": 4000,
+      "exp": 15,
+      "threat": 3,
+      "stats": {
+        "vitality": 6,
+        "mental": 4,
+        "strength": 11,
+        "agility": 9,
+        "intelligence": 3,
+        "constitution": 7
+      },
+      "naturalAttack": {
+        "damageDice": "1d6",
+        "av": 3,
+        "pv": 4
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_beastFang",
+        "skill_swarm"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_wyvern_lesser",
+      "name": "レッサーワイバーン",
+      "speciesId": "lesser_wyvern",
+      "exp": 16,
+      "threat": 3,
+      "stats": {
+        "vitality": 8,
+        "mental": 5,
+        "strength": 12,
+        "agility": 9,
+        "intelligence": 4,
+        "constitution": 8
+      },
+      "naturalAttack": {
+        "damageDice": "1d6+1",
+        "av": 4,
+        "pv": 4,
+        "mav": 2
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_beastFang",
+        "skill_flight",
+        "skill_skyDive"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bandit",
+      "name": "野盗",
+      "speciesId": "bandit",
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 5,
+        "mental": 3,
+        "strength": 8,
+        "agility": 7,
+        "intelligence": 2,
+        "constitution": 5
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_sword_01",
+      "armorId": "eq_leather_01",
+      "skillIds": [
+        "skill_swordMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bandit_archer",
+      "name": "野盗の射手",
+      "speciesId": "bandit",
+      "caste": "射手",
+      "minRegionPopulation": 3500,
+      "exp": 11,
+      "threat": 3,
+      "stats": {
+        "vitality": 4,
+        "mental": 3,
+        "strength": 7,
+        "agility": 9,
+        "intelligence": 2,
+        "constitution": 4
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_bow_01",
+      "armorId": "eq_leather_01",
+      "skillIds": [
+        "skill_bowMastery_lv2",
+        "skill_eagleEye_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bandit_boss",
+      "name": "野盗頭",
+      "speciesId": "bandit",
+      "caste": "頭",
+      "minRegionPopulation": 8000,
+      "exp": 38,
+      "threat": 6,
+      "stats": {
+        "vitality": 10,
+        "mental": 6,
+        "strength": 12,
+        "agility": 8,
+        "intelligence": 3,
+        "constitution": 8
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_sword_02",
+      "armorId": "eq_chain_01",
+      "skillIds": [
+        "skill_swordMastery_lv2",
+        "skill_battleCry_lv1",
+        "skill_berserk_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bandit_bruiser",
+      "name": "野盗の用心棒",
+      "speciesId": "bandit",
+      "caste": "用心棒",
+      "minRegionPopulation": 3000,
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 5,
+        "mental": 4,
+        "strength": 11,
+        "agility": 6,
+        "intelligence": 3,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_axe_01",
+      "armorId": "eq_leather_01",
+      "skillIds": [
+        "skill_axeMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bandit_cutthroat",
+      "name": "野盗の追い剥ぎ",
+      "speciesId": "bandit",
+      "caste": "追い剥ぎ",
+      "minRegionPopulation": 1500,
+      "exp": 9,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 4,
+        "strength": 8,
+        "agility": 9,
+        "intelligence": 4,
+        "constitution": 5
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_dagger_01",
+      "armorId": "eq_leather_01",
+      "offHandId": "eq_dagger_01",
+      "skillIds": [
+        "skill_daggerMastery_lv2",
+        "skill_dualWield_lv1"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bandit_hexer",
+      "name": "野盗の呪い師",
+      "speciesId": "bandit",
+      "caste": "呪い師",
+      "minRegionPopulation": 5000,
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 6,
+        "strength": 4,
+        "agility": 8,
+        "intelligence": 8,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_dark_01",
+      "armorId": "eq_robe_02",
+      "skillIds": [
+        "skill_darkMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_deserter",
+      "name": "脱走兵",
+      "speciesId": "bandit",
+      "caste": "脱走兵",
+      "minRegionPopulation": 2000,
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 5,
+        "mental": 5,
+        "strength": 10,
+        "agility": 8,
+        "intelligence": 5,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "pv": 4
+      },
+      "weaponId": "eq_sword_01",
+      "armorId": "eq_chain_01",
+      "shieldId": "eq_buckler_01",
+      "skillIds": [
+        "skill_swordMastery_lv2",
+        "skill_shieldMastery_lv1"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bandit_hawk",
+      "name": "狩り鷹",
+      "speciesId": "bandit",
+      "caste": "狩り鷹",
+      "minRegionPopulation": 4000,
+      "exp": 8,
+      "threat": 2,
+      "stats": {
+        "vitality": 3,
+        "mental": 3,
+        "strength": 7,
+        "agility": 9,
+        "intelligence": 2,
+        "constitution": 4
+      },
+      "naturalAttack": {
+        "damageDice": "1d3",
+        "av": 2,
+        "pv": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_flight",
+        "skill_beastFang"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bat",
+      "name": "洞窟コウモリ",
+      "speciesId": "cave_bat",
+      "exp": 5,
+      "threat": 1,
+      "stats": {
+        "vitality": 1,
+        "mental": 1,
+        "strength": 3,
+        "agility": 13,
+        "intelligence": 0,
+        "constitution": 1
+      },
+      "naturalAttack": {
+        "damageDice": "1d3",
+        "pv": 2
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_flight"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_giant_rat",
+      "name": "大鼠",
+      "speciesId": "giant_rat",
+      "exp": 5,
+      "threat": 1,
+      "stats": {
+        "vitality": 3,
+        "mental": 1,
+        "strength": 4,
+        "agility": 7,
+        "intelligence": 0,
+        "constitution": 3
+      },
+      "naturalAttack": {
+        "damageDice": "1d4",
+        "pv": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_swarm"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_rock_eater",
+      "name": "岩喰い虫",
+      "speciesId": "rock_eater",
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 1,
+        "strength": 9,
+        "agility": 5,
+        "intelligence": 0,
+        "constitution": 8
+      },
+      "naturalAttack": {
+        "damageDice": "1d4",
+        "av": 5,
+        "pv": 4
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_ironJaw"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_rock_eater_queen",
+      "name": "岩喰いの女王蟲",
+      "speciesId": "rock_eater",
+      "caste": "女王蟲",
+      "minRegionPopulation": 100000,
+      "exp": 14,
+      "threat": 3,
+      "stats": {
+        "vitality": 7,
+        "mental": 2,
+        "strength": 11,
+        "agility": 4,
+        "intelligence": 0,
+        "constitution": 9
+      },
+      "naturalAttack": {
+        "damageDice": "1d6",
+        "av": 6,
+        "pv": 5
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_ironJaw"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_cave_sporecap",
+      "name": "胞子茸人",
+      "speciesId": "sporecap",
+      "exp": 9,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 4,
+        "strength": 6,
+        "agility": 4,
+        "intelligence": 2,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "damageDice": "1d3",
+        "av": 2,
+        "pv": 3,
+        "mav": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_sporeBurst"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_mine_wraith",
+      "name": "坑道の亡霊",
+      "speciesId": "mine_wraith",
+      "exp": 19,
+      "threat": 4,
+      "stats": {
+        "vitality": 5,
+        "mental": 10,
+        "strength": 3,
+        "agility": 8,
+        "intelligence": 10,
+        "constitution": 3
+      },
+      "naturalAttack": {
+        "pv": 3,
+        "mav": 4
+      },
+      "weaponId": "eq_water_01",
+      "armorId": "",
+      "skillIds": [
+        "skill_waterMastery_lv2",
+        "skill_flight"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_stone_golem",
+      "name": "石のゴーレム",
+      "speciesId": "stone_golem",
+      "exp": 34,
+      "threat": 6,
+      "stats": {
+        "vitality": 14,
+        "mental": 2,
+        "strength": 12,
+        "agility": 1,
+        "intelligence": 0,
+        "constitution": 16
+      },
+      "naturalAttack": {
+        "damageDice": "2d6",
+        "av": 8,
+        "pv": 7,
+        "mav": 4
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_stoneSkin",
+        "skill_toughBody_lv3"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_skeleton",
+      "name": "スケルトン",
+      "speciesId": "skeleton",
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 4,
+        "mental": 1,
+        "strength": 7,
+        "agility": 5,
+        "intelligence": 0,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "av": 2,
+        "pv": 3,
+        "mav": 2
+      },
+      "weaponId": "eq_sword_01",
+      "armorId": "",
+      "skillIds": [
+        "skill_swordMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_skeleton_archer",
+      "name": "スケルトン弓兵",
+      "speciesId": "skeleton",
+      "caste": "弓兵",
+      "minRegionPopulation": 20000,
+      "exp": 12,
+      "threat": 3,
+      "stats": {
+        "vitality": 3,
+        "mental": 1,
+        "strength": 6,
+        "agility": 8,
+        "intelligence": 0,
+        "constitution": 4
+      },
+      "naturalAttack": {
+        "av": 2,
+        "pv": 3,
+        "mav": 2
+      },
+      "weaponId": "eq_bow_01",
+      "armorId": "",
+      "skillIds": [
+        "skill_bowMastery_lv2"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_wight",
+      "name": "ワイト",
+      "speciesId": "wight",
+      "exp": 10,
+      "threat": 2,
+      "stats": {
+        "vitality": 5,
+        "mental": 7,
+        "strength": 9,
+        "agility": 7,
+        "intelligence": 6,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "av": 2,
+        "pv": 3,
+        "mav": 4
+      },
+      "weaponId": "eq_sword_01",
+      "armorId": "",
+      "skillIds": [
+        "skill_swordMastery_lv2",
+        "skill_graveChill"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_zombie",
+      "name": "腐肉喰らい",
+      "speciesId": "rotfeeder",
+      "exp": 11,
+      "threat": 3,
+      "stats": {
+        "vitality": 10,
+        "mental": 1,
+        "strength": 7,
+        "agility": 2,
+        "intelligence": 0,
+        "constitution": 8
+      },
+      "naturalAttack": {
+        "damageDice": "1d6",
+        "av": 1,
+        "pv": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_undeadTough"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_ghoul",
+      "name": "グール",
+      "speciesId": "ghoul",
+      "exp": 16,
+      "threat": 3,
+      "stats": {
+        "vitality": 7,
+        "mental": 3,
+        "strength": 10,
+        "agility": 8,
+        "intelligence": 2,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "damageDice": "1d6+1",
+        "av": 1,
+        "pv": 5
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_beastFang"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_ice_ghoul",
+      "name": "アイスグール",
+      "speciesId": "ghoul",
+      "caste": "アイス",
+      "minRegionPopulation": 8000,
+      "exp": 15,
+      "threat": 3,
+      "stats": {
+        "vitality": 7,
+        "mental": 5,
+        "strength": 10,
+        "agility": 7,
+        "intelligence": 9,
+        "constitution": 7
+      },
+      "naturalAttack": {
+        "attackKind": "Magic",
+        "damageDice": "1d6",
+        "av": 3,
+        "pv": 4,
+        "mav": 5
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_frostFang"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_shadow_beast",
+      "name": "影の獣",
+      "speciesId": "shadow_beast",
+      "exp": 24,
+      "threat": 4,
+      "stats": {
+        "vitality": 8,
+        "mental": 6,
+        "strength": 11,
+        "agility": 12,
+        "intelligence": 4,
+        "constitution": 6
+      },
+      "naturalAttack": {
+        "damageDice": "2d4",
+        "av": 2,
+        "pv": 6,
+        "mav": 3
+      },
+      "weaponId": "",
+      "armorId": "",
+      "skillIds": [
+        "skill_beastFang",
+        "skill_swiftStep_lv2"
+      ],
+      "dropTable": [
+        {
+          "type": 1,
+          "equipmentId": "eq_drop_shadow",
+          "chance": 0.04,
+          "quantity": 1,
+          "unique": false
+        },
+        {
+          "type": 4,
+          "consumableId": "item_lucky_coin",
+          "chance": 0.12,
+          "quantity": 1,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "id": "enemy_necromancer",
+      "name": "死霊術師",
+      "speciesId": "necromancer",
+      "exp": 28,
+      "threat": 5,
+      "stats": {
+        "vitality": 5,
+        "mental": 10,
+        "strength": 3,
+        "agility": 6,
+        "intelligence": 12,
+        "constitution": 4
+      },
+      "naturalAttack": {
+        "pv": 3,
+        "mav": 2
+      },
+      "weaponId": "eq_dark_01",
+      "armorId": "eq_robe_02",
+      "skillIds": [
+        "skill_darkMastery_lv2",
+        "skill_deathAura"
+      ],
+      "dropTable": []
+    },
+    {
+      "id": "enemy_bone_lord",
+      "name": "骸の王",
+      "speciesId": "bone_lord",
+      "exp": 70,
+      "threat": 7,
+      "stats": {
+        "vitality": 16,
+        "mental": 12,
+        "strength": 14,
+        "agility": 8,
+        "intelligence": 10,
+        "constitution": 14
+      },
+      "naturalAttack": {
+        "av": 3,
+        "pv": 6,
+        "mav": 4
+      },
+      "weaponId": "eq_drop_bone",
+      "armorId": "eq_plate_02",
+      "skillIds": [
+        "skill_swordMastery_lv2",
+        "skill_undeadTough",
+        "skill_deathAura",
+        "skill_guardian_lv2"
+      ],
+      "dropTable": [
+        {
+          "type": 1,
+          "equipmentId": "eq_drop_bone",
+          "chance": 0.25,
+          "quantity": 1,
+          "unique": false
+        },
+        {
+          "type": 1,
+          "equipmentId": "eq_drop_crown",
+          "chance": 0.05,
+          "quantity": 1,
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

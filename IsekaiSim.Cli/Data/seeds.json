@@ -1,0 +1,664 @@
+{
+  "seeds": [
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "plain_grass",
+      "count": 810000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "ashgrass",
+      "count": 36000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "horned_hare",
+      "count": 3150000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "glimmer_swarm",
+      "count": 100000000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "forest_wolf",
+      "count": 2618
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "vale_raptor",
+      "count": 10500
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "bone_eater",
+      "count": 2100
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "darkwood_tree",
+      "count": 2340000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "stone_deer",
+      "count": 180000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "glimmer_swarm",
+      "count": 62500000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "forest_wolf",
+      "count": 2244
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "marsh_moss",
+      "count": 990000
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "marsh_ox",
+      "count": 96000
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "shore_crawler",
+      "count": 2400000
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "glimmer_swarm",
+      "count": 75000000
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "marsh_wyrm",
+      "count": 238
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "alpine_lichen",
+      "count": 360000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "stone_deer",
+      "count": 60000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "vale_raptor",
+      "count": 7875
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "bone_eater",
+      "count": 3150
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "alpine_lichen",
+      "count": 108000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "ashgrass",
+      "count": 180000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "horned_hare",
+      "count": 525000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "vale_raptor",
+      "count": 4725
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "bone_eater",
+      "count": 4725
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "plain_grass",
+      "count": 450000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "horned_hare",
+      "count": 1050000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "shore_crawler",
+      "count": 5000000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "glimmer_swarm",
+      "count": 50000000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "vale_raptor",
+      "count": 6825
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "plain_grass",
+      "count": 270000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "marsh_moss",
+      "count": 225000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "ashgrass",
+      "count": 54000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "horned_hare",
+      "count": 700000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "glimmer_swarm",
+      "count": 37500000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "forest_wolf",
+      "count": 1122
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "bone_eater",
+      "count": 2100
+    },
+    {
+      "regionId": "scorched",
+      "speciesId": "ashgrass",
+      "count": 315000
+    },
+    {
+      "regionId": "scorched",
+      "speciesId": "bone_eater",
+      "count": 3675
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "slime",
+      "count": 60000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "great_raven",
+      "count": 8000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "killer_bee",
+      "count": 1200000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "goblin",
+      "count": 9000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "bandit",
+      "count": 2500
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "giant_rat",
+      "count": 90000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "killer_bee",
+      "count": 2000000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "giant_spider",
+      "count": 40000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "treant",
+      "count": 324
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "goblin",
+      "count": 11220
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "great_raven",
+      "count": 5000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "bandit",
+      "count": 1800
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "slime",
+      "count": 40000
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "giant_rat",
+      "count": 54000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "cave_bat",
+      "count": 400000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "giant_rat",
+      "count": 72000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "giant_spider",
+      "count": 15000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "cave_bat",
+      "count": 200000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "giant_rat",
+      "count": 48000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "slime",
+      "count": 20000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "great_raven",
+      "count": 3000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "great_raven",
+      "count": 4000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "bandit",
+      "count": 1200
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "slime",
+      "count": 25000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "giant_rat",
+      "count": 60000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "cave_bat",
+      "count": 150000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "goblin",
+      "count": 6000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "shadow_beast",
+      "count": 306
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "great_raven",
+      "count": 2500
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "giant_spider",
+      "count": 12000
+    },
+    {
+      "regionId": "scorched",
+      "speciesId": "shadow_beast",
+      "count": 400
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "glimmer_swarm",
+      "count": 60000000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "glimmer_swarm",
+      "count": 30000000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "ranpos",
+      "count": 10000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "lesser_wyvern",
+      "count": 700
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "kernos",
+      "count": 250
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "sporecap",
+      "count": 40000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "rock_eater",
+      "count": 400000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "lesser_wyvern",
+      "count": 800
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "sporecap",
+      "count": 25000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "rock_eater",
+      "count": 200000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "ranpos",
+      "count": 5000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "lesser_wyvern",
+      "count": 350
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "ranpos",
+      "count": 7000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "sporecap",
+      "count": 60000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "rock_eater",
+      "count": 150000
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "sunfoam",
+      "count": 3000000
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "hanging_kelp",
+      "count": 150000
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "glass_shrimp",
+      "count": 2000000000
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "sail_ray",
+      "count": 15000
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "sky_whale",
+      "count": 40
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "storm_eel",
+      "count": 100
+    },
+    {
+      "regionId": "sky_tower",
+      "speciesId": "tower_ivy",
+      "count": 80000
+    },
+    {
+      "regionId": "sky_tower",
+      "speciesId": "rock_eater",
+      "count": 20000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "harvest_wheat",
+      "count": 400000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "human",
+      "count": 200000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "halfling",
+      "count": 120000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "harvest_wheat",
+      "count": 60000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "elf",
+      "count": 45000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "feris",
+      "count": 40000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "harvest_wheat",
+      "count": 40000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "dwarf",
+      "count": 35000
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "dragonute",
+      "count": 3000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "harvest_wheat",
+      "count": 20000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "valg",
+      "count": 8000
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "dwarf",
+      "count": 10000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "harvest_wheat",
+      "count": 150000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "human",
+      "count": 90000
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "feris",
+      "count": 30000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "harvest_wheat",
+      "count": 120000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "human",
+      "count": 50000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "halfling",
+      "count": 40000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "myrmex",
+      "count": 378
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "myrmex",
+      "count": 324
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "myrmex",
+      "count": 216
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "myrmex",
+      "count": 162
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "myrmex",
+      "count": 189
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "myrmex",
+      "count": 300
+    },
+    {
+      "regionId": "silver_coast",
+      "speciesId": "tentacle",
+      "count": 80
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "tentacle",
+      "count": 60
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "cloudscale",
+      "count": 3000000
+    },
+    {
+      "regionId": "middle_ocean",
+      "speciesId": "silverwing_fish",
+      "count": 6000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "amber_fruit",
+      "count": 30000
+    },
+    {
+      "regionId": "ashen_plain",
+      "speciesId": "root_greens",
+      "count": 60000
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "root_greens",
+      "count": 35000
+    },
+    {
+      "regionId": "mossgrave",
+      "speciesId": "root_greens",
+      "count": 25000
+    },
+    {
+      "regionId": "darkwood",
+      "speciesId": "valdras",
+      "count": 2
+    },
+    {
+      "regionId": "dragonbone_range",
+      "speciesId": "glomgar",
+      "count": 1
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "glomgar",
+      "count": 1
+    },
+    {
+      "regionId": "mist_marsh",
+      "speciesId": "nevros",
+      "count": 2
+    },
+    {
+      "regionId": "scorched",
+      "speciesId": "ashvane",
+      "count": 2
+    },
+    {
+      "regionId": "riftvale",
+      "speciesId": "ashvane",
+      "count": 1
+    },
+    {
+      "regionId": "scorched",
+      "speciesId": "morgares",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "regions": [
+    {
+      "id": "ashen_plain",
+      "name": "灰の平原",
+      "terrain": "Grassland",
+      "area": 14.0,
+      "fertility": 1.1,
+      "nutrients": 1080000,
+      "nutrientInflow": 432,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 12.0,
+        "temperatureAmplitude": 11.0,
+        "baseRainfall": 0.95,
+        "wetSeason": "Summer"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "darkwood",
+          "passage": "Land"
+        },
+        {
+          "to": "mist_marsh",
+          "passage": "Land"
+        },
+        {
+          "to": "silver_coast",
+          "passage": "Land"
+        }
+      ],
+      "cultivation": 0.25
+    },
+    {
+      "id": "darkwood",
+      "name": "常闇の森",
+      "terrain": "Forest",
+      "area": 12.0,
+      "fertility": 1.4,
+      "nutrients": 1350000,
+      "nutrientInflow": 504,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 10.0,
+        "temperatureAmplitude": 9.0,
+        "baseRainfall": 1.3,
+        "wetSeason": "Autumn"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "ashen_plain",
+          "passage": "Land"
+        },
+        {
+          "to": "dragonbone_range",
+          "passage": "Land"
+        },
+        {
+          "to": "mossgrave",
+          "passage": "Land"
+        }
+      ],
+      "cultivation": 0.05
+    },
+    {
+      "id": "mist_marsh",
+      "name": "霧の湿地",
+      "terrain": "Wetland",
+      "area": 8.0,
+      "fertility": 1.6,
+      "nutrients": 810000,
+      "nutrientInflow": 576,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 14.0,
+        "temperatureAmplitude": 8.0,
+        "baseRainfall": 1.65,
+        "wetSeason": "Spring"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "ashen_plain",
+          "passage": "Land"
+        },
+        {
+          "to": "silver_coast",
+          "passage": "Land"
+        },
+        {
+          "to": "mossgrave",
+          "passage": "Land"
+        }
+      ],
+      "cultivation": 0.0
+    },
+    {
+      "id": "dragonbone_range",
+      "name": "竜骨山脈",
+      "terrain": "Mountain",
+      "area": 16.0,
+      "fertility": 0.5,
+      "nutrients": 450000,
+      "nutrientInflow": 288,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 1.0,
+        "temperatureAmplitude": 13.0,
+        "baseRainfall": 0.8,
+        "wetSeason": "Summer"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "darkwood",
+          "passage": "Land"
+        },
+        {
+          "to": "riftvale",
+          "passage": "Land"
+        },
+        {
+          "to": "middle_ocean",
+          "passage": "Flight"
+        }
+      ],
+      "cultivation": 0.05
+    },
+    {
+      "id": "riftvale",
+      "name": "裂け谷",
+      "terrain": "Canyon",
+      "area": 7.0,
+      "fertility": 0.6,
+      "nutrients": 315000,
+      "nutrientInflow": 216,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 17.0,
+        "temperatureAmplitude": 14.0,
+        "baseRainfall": 0.5,
+        "wetSeason": "Winter"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "dragonbone_range",
+          "passage": "Land"
+        },
+        {
+          "to": "scorched",
+          "passage": "Land"
+        }
+      ],
+      "cultivation": 0.05
+    },
+    {
+      "id": "silver_coast",
+      "name": "銀砂の海岸",
+      "terrain": "Coast",
+      "area": 9.0,
+      "fertility": 0.9,
+      "nutrients": 540000,
+      "nutrientInflow": 432,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 16.0,
+        "temperatureAmplitude": 6.0,
+        "baseRainfall": 1.1,
+        "wetSeason": "Autumn"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "ashen_plain",
+          "passage": "Land"
+        },
+        {
+          "to": "mist_marsh",
+          "passage": "Land"
+        },
+        {
+          "to": "sky_tower",
+          "passage": "Land"
+        }
+      ],
+      "cultivation": 0.15
+    },
+    {
+      "id": "mossgrave",
+      "name": "苔むす古都跡",
+      "terrain": "Ruins",
+      "area": 6.0,
+      "fertility": 1.0,
+      "nutrients": 360000,
+      "nutrientInflow": 288,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 11.0,
+        "temperatureAmplitude": 10.0,
+        "baseRainfall": 1.2,
+        "wetSeason": "Autumn"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "darkwood",
+          "passage": "Land"
+        },
+        {
+          "to": "mist_marsh",
+          "passage": "Land"
+        }
+      ],
+      "cultivation": 0.2
+    },
+    {
+      "id": "scorched",
+      "name": "焦土",
+      "terrain": "Blightland",
+      "area": 10.0,
+      "fertility": 0.3,
+      "nutrients": 270000,
+      "nutrientInflow": 144,
+      "blightLevel": 0.85,
+      "climate": {
+        "baseTemperature": 22.0,
+        "temperatureAmplitude": 12.0,
+        "baseRainfall": 0.3,
+        "wetSeason": "Winter"
+      },
+      "layer": "Surface",
+      "links": [
+        {
+          "to": "riftvale",
+          "passage": "Land"
+        }
+      ],
+      "cultivation": 0.0
+    },
+    {
+      "id": "middle_ocean",
+      "name": "ミドルオーシャン",
+      "terrain": "SkyOcean",
+      "layer": "Sky",
+      "area": 40.0,
+      "fertility": 1.8,
+      "nutrients": 2200000,
+      "nutrientInflow": 0.0,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 8.0,
+        "temperatureAmplitude": 5.0,
+        "baseRainfall": 1.9,
+        "wetSeason": "Summer"
+      },
+      "links": [
+        {
+          "to": "dragonbone_range",
+          "passage": "Flight"
+        },
+        {
+          "to": "sky_tower",
+          "passage": "Ascent"
+        }
+      ],
+      "cultivation": 0.0
+    },
+    {
+      "id": "sky_tower",
+      "name": "天空の塔",
+      "terrain": "Tower",
+      "layer": "Sky",
+      "area": 0.4,
+      "fertility": 0.15,
+      "nutrients": 30000,
+      "nutrientInflow": 20,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 4.0,
+        "temperatureAmplitude": 9.0,
+        "baseRainfall": 0.7,
+        "wetSeason": "Autumn"
+      },
+      "links": [
+        {
+          "to": "silver_coast",
+          "passage": "Land"
+        },
+        {
+          "to": "middle_ocean",
+          "passage": "Ascent"
+        },
+        {
+          "to": "celestial",
+          "passage": "Ascent"
+        }
+      ],
+      "cultivation": 0.0
+    },
+    {
+      "id": "celestial",
+      "name": "天界",
+      "terrain": "Heavens",
+      "layer": "Celestial",
+      "area": 12.0,
+      "fertility": 1.0,
+      "nutrients": 400000,
+      "nutrientInflow": 0.0,
+      "blightLevel": 0.0,
+      "climate": {
+        "baseTemperature": 12.0,
+        "temperatureAmplitude": 1.0,
+        "baseRainfall": 0.9,
+        "wetSeason": "Spring"
+      },
+      "links": [
+        {
+          "to": "sky_tower",
+          "passage": "Ascent"
+        }
+      ],
+      "cultivation": 0.0
+    }
+  ]
+}
