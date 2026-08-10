@@ -5,6 +5,7 @@ using System.Text.Json.Serialization;
 using IsekaiSim.Core.Ecology;
 using IsekaiSim.Core.Sim;
 using IsekaiSim.Core.World;
+using IsekaiSim.Game.Content;
 
 namespace IsekaiSim.Cli.Data;
 
@@ -23,6 +24,7 @@ public static class MasterLoader
         "species.json",
         "seeds.json",
         "monster_roster.json",
+        "adventurers.json",
     ];
 
     private static readonly JsonSerializerOptions Options = new()
@@ -50,7 +52,12 @@ public static class MasterLoader
 
     private sealed class MonsterFile
     {
-        public List<MonsterEntry> Monsters { get; set; } = new();
+        public List<MonsterDefinition> Monsters { get; set; } = new();
+    }
+
+    private sealed class AdventurerFile
+    {
+        public List<AdventurerDefinition> Adventurers { get; set; } = new();
     }
 
     public static IReadOnlyList<Region> LoadRegions(string dataDirectory) =>
@@ -62,8 +69,21 @@ public static class MasterLoader
     public static IReadOnlyList<SeedEntry> LoadSeeds(string dataDirectory) =>
         Read<SeedFile>(Path.Combine(dataDirectory, "seeds.json")).Seeds;
 
-    public static IReadOnlyList<MonsterEntry> LoadMonsters(string dataDirectory) =>
-        Read<MonsterFile>(Path.Combine(dataDirectory, "monster_roster.json")).Monsters;
+    public static IReadOnlyList<MonsterDefinition> LoadMonsters(string dataDirectory)
+    {
+        List<MonsterDefinition> monsters =
+            Read<MonsterFile>(Path.Combine(dataDirectory, "monster_roster.json")).Monsters;
+        ValidateMonsters(monsters);
+        return monsters;
+    }
+
+    public static IReadOnlyList<AdventurerDefinition> LoadAdventurers(string dataDirectory)
+    {
+        List<AdventurerDefinition> adventurers =
+            Read<AdventurerFile>(Path.Combine(dataDirectory, "adventurers.json")).Adventurers;
+        ValidateAdventurers(adventurers);
+        return adventurers;
+    }
 
     private static T Read<T>(string path)
     {
@@ -80,6 +100,76 @@ public static class MasterLoader
         }
 
         return result;
+    }
+
+    private static void ValidateMonsters(IReadOnlyList<MonsterDefinition> monsters)
+    {
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (MonsterDefinition monster in monsters)
+        {
+            if (string.IsNullOrWhiteSpace(monster.Id))
+                throw new InvalidDataException("モンスターIDが空です。");
+            if (!ids.Add(monster.Id))
+                throw new InvalidDataException($"モンスターID '{monster.Id}' が重複しています。");
+            if (string.IsNullOrWhiteSpace(monster.Name))
+                throw new InvalidDataException($"モンスター '{monster.Id}' の名前が空です。");
+            if (string.IsNullOrWhiteSpace(monster.SpeciesId))
+                throw new InvalidDataException($"モンスター '{monster.Id}' の種IDが空です。");
+            if (monster.Stats is null)
+                throw new InvalidDataException($"モンスター '{monster.Id}' に能力値がありません。");
+            if (monster.NaturalAttack is null)
+                throw new InvalidDataException($"モンスター '{monster.Id}' に自然攻撃がありません。");
+            if (monster.Threat < 1)
+                throw new InvalidDataException($"モンスター '{monster.Id}' の脅威度は1以上である必要があります。");
+            if (monster.MinRegionPopulation < 0)
+                throw new InvalidDataException($"モンスター '{monster.Id}' の出現個体数閾値が負です。");
+            CombatAttributesDefinition stats = monster.Stats;
+            if (stats.Vitality < 0 || stats.Mental < 0 || stats.Strength < 0 ||
+                stats.Agility < 0 || stats.Intelligence < 0 || stats.Constitution < 0)
+            {
+                throw new InvalidDataException($"モンスター '{monster.Id}' の能力値に負数があります。");
+            }
+            if (CombatProfileFactory.CanCreate(monster))
+                _ = CombatProfileFactory.Create(monster);
+        }
+    }
+
+    private static void ValidateAdventurers(IReadOnlyList<AdventurerDefinition> adventurers)
+    {
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (AdventurerDefinition adventurer in adventurers)
+        {
+            if (string.IsNullOrWhiteSpace(adventurer.Id))
+                throw new InvalidDataException("冒険者IDが空です。");
+            if (!ids.Add(adventurer.Id))
+                throw new InvalidDataException($"冒険者ID '{adventurer.Id}' が重複しています。");
+            if (string.IsNullOrWhiteSpace(adventurer.Name))
+                throw new InvalidDataException($"冒険者 '{adventurer.Id}' の名前が空です。");
+            if (adventurer.Threat < 1)
+                throw new InvalidDataException($"冒険者 '{adventurer.Id}' の脅威度は1以上である必要があります。");
+
+            CombatAttributesDefinition stats = adventurer.Stats;
+            if (stats.Vitality < 0 || stats.Mental < 0 || stats.Strength < 0 ||
+                stats.Agility < 0 || stats.Intelligence < 0 || stats.Constitution < 0)
+            {
+                throw new InvalidDataException($"冒険者 '{adventurer.Id}' の能力値に負数があります。");
+            }
+
+            if (string.IsNullOrWhiteSpace(adventurer.Weapon.Id) ||
+                string.IsNullOrWhiteSpace(adventurer.Weapon.Name) ||
+                string.IsNullOrWhiteSpace(adventurer.Weapon.DamageDice))
+            {
+                throw new InvalidDataException($"冒険者 '{adventurer.Id}' の武器定義が不完全です。");
+            }
+            if (adventurer.Weapon.BasePv < 0 || adventurer.Weapon.MaxStatBonus < 0)
+                throw new InvalidDataException($"冒険者 '{adventurer.Id}' の武器数値が負です。");
+            if (string.IsNullOrWhiteSpace(adventurer.Armor.Id) ||
+                string.IsNullOrWhiteSpace(adventurer.Armor.Name))
+            {
+                throw new InvalidDataException($"冒険者 '{adventurer.Id}' の防具定義が不完全です。");
+            }
+            _ = CombatProfileFactory.Create(adventurer);
+        }
     }
 
     /// <summary>
@@ -145,8 +235,8 @@ public static class MasterLoader
         }
 
         // 戦闘上の姿と生態系の種が食い違うと、遭遇層を作った瞬間に破綻する。
-        // まだ誰も戦わないうちに、リンクだけは通しておく。
-        foreach (var monster in LoadMonsters(dataDirectory))
+        // 遠征を始める前に、すべてのリンクを検証しておく。
+        foreach (MonsterDefinition monster in LoadMonsters(dataDirectory))
         {
             if (world.FindSpecies(monster.SpeciesId) is null)
             {
@@ -154,6 +244,10 @@ public static class MasterLoader
                     $"モンスター '{monster.Id}' が未定義の種 '{monster.SpeciesId}' を指しています。");
             }
         }
+
+        // 冒険者は世界層へ格納しないが、遠征開始後に壊れた定義へ気付くのを避けるため
+        // 世界を組み立てる時点で必ず読み、基本検査を通す。
+        _ = LoadAdventurers(dataDirectory);
 
         WorldSeeder.Seed(world, seeds, warn);
         return world;

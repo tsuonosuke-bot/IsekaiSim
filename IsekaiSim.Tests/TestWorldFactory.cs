@@ -7,7 +7,7 @@ namespace IsekaiSim.Tests;
 
 internal static class TestWorldFactory
 {
-    private static string DataDirectory => Path.Combine(AppContext.BaseDirectory, "Data");
+    internal static string DataDirectory => Path.Combine(AppContext.BaseDirectory, "Data");
 
     public static Simulation CreateSimulation(int seed)
     {

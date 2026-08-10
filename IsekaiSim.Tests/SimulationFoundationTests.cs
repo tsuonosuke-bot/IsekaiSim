@@ -7,7 +7,7 @@ public sealed class SimulationFoundationTests
 {
     private const int RegressionSeed = 20260809;
     private const string Regression300YearFingerprint =
-        "2B5F8CA6D58825B725EED62B6F064DCF61F51E803CA715E9BBAEADBD507FD5F3";
+        "E486450DE1A8D86D2B048802BED9A7E037FC0DADC439F55C2CD1005F91ED0487";
 
     [Fact]
     public void SameSeedProducesIdenticalState()

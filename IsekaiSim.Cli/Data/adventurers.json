@@ -1,0 +1,70 @@
+{
+  "_source": "AIRPG origin/main: GuildSimulator.Game/Data/adventurers.json and equipment.json",
+  "_note": "最小遠征用。能力値と初期装備はAIRPGのサトル、ゴードン、青銅装備、ボロ布の服から必要項目だけを移入した。",
+  "adventurers": [
+    {
+      "id": "adv_0001",
+      "name": "サトル",
+      "threat": 1,
+      "stats": {
+        "vitality": 11,
+        "mental": 12,
+        "strength": 10,
+        "agility": 10,
+        "intelligence": 8,
+        "constitution": 7
+      },
+      "weapon": {
+        "id": "eq_sword_01",
+        "name": "青銅の剣",
+        "attackKind": "Physical",
+        "damageDice": "1d3",
+        "basePv": 3,
+        "maxStatBonus": 6,
+        "isRanged": false,
+        "bonus": {
+          "toHit": 1
+        }
+      },
+      "armor": {
+        "id": "eq_cloth_01",
+        "name": "ボロ布の服",
+        "bonus": {
+          "dv": 1
+        }
+      }
+    },
+    {
+      "id": "adv_0004",
+      "name": "ゴードン",
+      "threat": 1,
+      "stats": {
+        "vitality": 9,
+        "mental": 9,
+        "strength": 11,
+        "agility": 12,
+        "intelligence": 10,
+        "constitution": 10
+      },
+      "weapon": {
+        "id": "eq_bow_01",
+        "name": "青銅の弓",
+        "attackKind": "Physical",
+        "damageDice": "1d3",
+        "basePv": 3,
+        "maxStatBonus": 6,
+        "isRanged": true,
+        "bonus": {
+          "toHit": -2
+        }
+      },
+      "armor": {
+        "id": "eq_cloth_01",
+        "name": "ボロ布の服",
+        "bonus": {
+          "dv": 1
+        }
+      }
+    }
+  ]
+}

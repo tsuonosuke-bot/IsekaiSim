@@ -19,6 +19,8 @@ public sealed class RandomStreams
     public const string BlightName = "blight";
     public const string CombatName = "combat";
     public const string PartyPrefix = "party:";
+    public const string PartyCombatSuffix = ":combat";
+    public const string PartyEncounterSuffix = ":encounter";
 
     private const ulong FnvOffsetBasis64 = 0xCBF29CE484222325UL;
     private const ulong FnvPrime64 = 0x100000001B3UL;
@@ -41,12 +43,36 @@ public sealed class RandomStreams
     /// <summary>指定したパーティーだけが消費する乱数ストリームを返す。</summary>
     public GameRandom Party(string partyId)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(partyId);
+        ValidatePartyId(partyId);
         return Get(PartyPrefix + partyId);
     }
 
     /// <summary><see cref="Party"/> の説明的な別名。</summary>
     public GameRandom ForParty(string partyId) => Party(partyId);
+
+    /// <summary>
+    /// 指定したパーティーの戦闘だけが消費する乱数ストリームを返す。
+    /// 別パーティーの遭遇や戦闘で乱数消費量が変わっても、この戦闘列には影響しない。
+    /// </summary>
+    public GameRandom PartyCombat(string partyId)
+    {
+        ValidatePartyId(partyId);
+        return Get(PartyPrefix + partyId + PartyCombatSuffix);
+    }
+
+    /// <summary>指定したパーティーの遭遇選択だけが消費する乱数ストリームを返す。</summary>
+    public GameRandom PartyEncounter(string partyId)
+    {
+        ValidatePartyId(partyId);
+        return Get(PartyPrefix + partyId + PartyEncounterSuffix);
+    }
+
+    private static void ValidatePartyId(string partyId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(partyId);
+        if (partyId.Contains(':'))
+            throw new ArgumentException("パーティーIDに ':' は使用できません。", nameof(partyId));
+    }
 
     /// <summary>
     /// 任意の名前付きストリームを返す。同じ名前には同じインスタンスを返す。

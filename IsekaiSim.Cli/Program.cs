@@ -25,6 +25,12 @@ catch (Exception ex)
     return 1;
 }
 
+if (args.Contains("--expedition"))
+{
+    ExpeditionDemo.Run(world, dataDirectory);
+    return 0;
+}
+
 Console.WriteLine();
 Console.WriteLine("  異世界シミュレーター — 世界ティック検証");
 Console.WriteLine($"  seed={seed}  期間={years}年  (プレイヤーは存在しない)");

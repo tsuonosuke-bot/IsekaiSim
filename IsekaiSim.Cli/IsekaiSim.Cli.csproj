@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\IsekaiSim.Core\IsekaiSim.Core.csproj" />
+    <ProjectReference Include="..\IsekaiSim.Game\IsekaiSim.Game.csproj" />
   </ItemGroup>
 
   <ItemGroup>
