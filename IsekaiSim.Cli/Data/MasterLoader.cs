@@ -174,7 +174,8 @@ public static class MasterLoader
 
     /// <summary>
     /// 世界の定義に使う全JSONをファイル名順に連結したSHA-256。
-    /// 空白やコメントだけの変更も別版として扱う、保守的な互換性判定である。
+    /// OSのcheckout設定で変わる改行コードだけをLFへ正規化する。
+    /// それ以外の空白やコメント変更は別版として扱う、保守的な互換性判定である。
     /// </summary>
     public static string ComputeContentFingerprint(string dataDirectory)
     {
@@ -189,7 +190,13 @@ public static class MasterLoader
 
             hash.AppendData(Encoding.UTF8.GetBytes(fileName));
             hash.AppendData([0]);
-            hash.AppendData(File.ReadAllBytes(path));
+            // ReadAllText strips a UTF-8 BOM. Decode the bytes directly so the
+            // compatibility fingerprint changes only for line endings, not for
+            // any other byte-level master-data difference.
+            string content = Encoding.UTF8.GetString(File.ReadAllBytes(path))
+                .Replace("\r\n", "\n", StringComparison.Ordinal)
+                .Replace('\r', '\n');
+            hash.AppendData(Encoding.UTF8.GetBytes(content));
             hash.AppendData([0]);
         }
 

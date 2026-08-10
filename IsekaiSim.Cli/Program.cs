@@ -25,6 +25,14 @@ catch (Exception ex)
     return 1;
 }
 
+if (args.Contains("--guild") || args.Contains("--prototype"))
+{
+    return RequestBoardDemo.Run(
+        world,
+        dataDirectory,
+        automatic: args.Contains("--auto"));
+}
+
 if (args.Contains("--expedition"))
 {
     ExpeditionDemo.Run(world, dataDirectory);

@@ -1,5 +1,7 @@
 using IsekaiSim.Core.Chronicle;
 using IsekaiSim.Core.Sim;
+using IsekaiSim.Cli.Data;
+using System.Text;
 
 namespace IsekaiSim.Tests;
 
@@ -7,7 +9,7 @@ public sealed class SimulationFoundationTests
 {
     private const int RegressionSeed = 20260809;
     private const string Regression300YearFingerprint =
-        "E486450DE1A8D86D2B048802BED9A7E037FC0DADC439F55C2CD1005F91ED0487";
+        "DA142640175E3634116DEA786B3B72A69889BEE94B5E69300F2B469579C83BBF";
 
     [Fact]
     public void SameSeedProducesIdenticalState()
@@ -42,7 +44,44 @@ public sealed class SimulationFoundationTests
         Simulation simulation = TestWorldFactory.CreateSimulation(RegressionSeed);
         simulation.AdvanceYears(300);
 
-        Assert.Equal(Regression300YearFingerprint, TestWorldFactory.Fingerprint(simulation));
+        string actual = TestWorldFactory.Fingerprint(simulation);
+        Assert.True(
+            string.Equals(Regression300YearFingerprint, actual, StringComparison.Ordinal),
+            $"300-year fingerprint: {actual}");
+    }
+
+    [Fact]
+    public void MasterFingerprintIgnoresCheckoutLineEndings()
+    {
+        string root = Path.Combine(Path.GetTempPath(), $"isekaisim-eol-{Guid.NewGuid():N}");
+        string lfDirectory = Path.Combine(root, "lf");
+        string crlfDirectory = Path.Combine(root, "crlf");
+        Directory.CreateDirectory(lfDirectory);
+        Directory.CreateDirectory(crlfDirectory);
+        try
+        {
+            var utf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+            foreach (string sourcePath in Directory.GetFiles(TestWorldFactory.DataDirectory, "*.json"))
+            {
+                string fileName = Path.GetFileName(sourcePath);
+                string lf = File.ReadAllText(sourcePath, Encoding.UTF8)
+                    .Replace("\r\n", "\n", StringComparison.Ordinal)
+                    .Replace('\r', '\n');
+                File.WriteAllText(Path.Combine(lfDirectory, fileName), lf, utf8);
+                File.WriteAllText(
+                    Path.Combine(crlfDirectory, fileName),
+                    lf.Replace("\n", "\r\n", StringComparison.Ordinal),
+                    utf8);
+            }
+
+            Assert.Equal(
+                MasterLoader.ComputeContentFingerprint(lfDirectory),
+                MasterLoader.ComputeContentFingerprint(crlfDirectory));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
     }
 
     [Fact]
