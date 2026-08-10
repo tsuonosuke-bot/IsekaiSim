@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using IsekaiSim.Core.Ecology;
@@ -14,6 +16,14 @@ public static class MasterLoader
 {
     /// <summary>世界が釣り合いへ落ち着くまでの猶予。この間は歴史も絶滅も記録しない。</summary>
     public const int SettlingYears = 25;
+
+    private static readonly string[] MasterFileNames =
+    [
+        "regions.json",
+        "species.json",
+        "seeds.json",
+        "monster_roster.json",
+    ];
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -72,6 +82,30 @@ public static class MasterLoader
         return result;
     }
 
+    /// <summary>
+    /// 世界の定義に使う全JSONをファイル名順に連結したSHA-256。
+    /// 空白やコメントだけの変更も別版として扱う、保守的な互換性判定である。
+    /// </summary>
+    public static string ComputeContentFingerprint(string dataDirectory)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
+        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+
+        foreach (string fileName in MasterFileNames.Order(StringComparer.Ordinal))
+        {
+            string path = Path.Combine(dataDirectory, fileName);
+            if (!File.Exists(path))
+                throw new FileNotFoundException($"データファイルが見つかりません: {path}", path);
+
+            hash.AppendData(Encoding.UTF8.GetBytes(fileName));
+            hash.AppendData([0]);
+            hash.AppendData(File.ReadAllBytes(path));
+            hash.AppendData([0]);
+        }
+
+        return Convert.ToHexString(hash.GetHashAndReset());
+    }
+
     /// <summary>読み込んだ定義から世界を組み立てる。</summary>
     public static WorldState BuildWorld(string dataDirectory, int seed, Action<string>? warn = null)
     {
@@ -79,15 +113,16 @@ public static class MasterLoader
         var species = LoadSpecies(dataDirectory);
         var seeds = LoadSeeds(dataDirectory);
 
-        var rng = new GameRandom(seed);
+        var randomStreams = new RandomStreams(seed);
 
         var world = new WorldState
         {
             Map = new WorldMap(regions),
             Species = species.ToDictionary(s => s.Id, s => s),
             Clock = new WorldClock(startYear: 1),
-            Rng = rng,
-            Climate = new ClimateSystem(rng),
+            RandomStreams = randomStreams,
+            ContentFingerprint = ComputeContentFingerprint(dataDirectory),
+            Climate = new ClimateSystem(randomStreams.Climate),
             Chronicle = new IsekaiSim.Core.Chronicle.Chronicle
             {
                 // 開闢直後の揺れは初期値の都合であって歴史ではない

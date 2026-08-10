@@ -4,6 +4,15 @@ using IsekaiSim.Core.World;
 
 namespace IsekaiSim.Core.Chronicle;
 
+public sealed record ChronicleWatcherState(
+    double BoomRatio,
+    double CollapseRatio,
+    int Cooldown,
+    int BarrenCooldown,
+    int WorldScaleRegions,
+    Dictionary<string, int> LastReported,
+    string[] BarrenRegions);
+
 /// <summary>
 /// 世界の状態を毎年見比べて、「事件」と呼べる変化だけを年代記へ落とす。
 ///
@@ -32,6 +41,48 @@ public sealed class ChronicleWatcher
     private readonly Dictionary<string, int> _lastReported = new();
     private readonly HashSet<string> _barrenRegions = new();
 
+    public ChronicleWatcherState CaptureState() => new(
+        BoomRatio,
+        CollapseRatio,
+        Cooldown,
+        BarrenCooldown,
+        WorldScaleRegions,
+        new Dictionary<string, int>(_lastReported, StringComparer.Ordinal),
+        _barrenRegions.OrderBy(id => id, StringComparer.Ordinal).ToArray());
+
+    public static ChronicleWatcher FromState(ChronicleWatcherState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        if (!double.IsFinite(state.BoomRatio) || state.BoomRatio <= 0.0 ||
+            !double.IsFinite(state.CollapseRatio) || state.CollapseRatio <= 0.0 ||
+            state.Cooldown < 0 || state.BarrenCooldown < 0 || state.WorldScaleRegions < 1 ||
+            state.LastReported is null || state.BarrenRegions is null)
+        {
+            throw new ArgumentException("年代記監視の保存状態が不正です。", nameof(state));
+        }
+
+        var restored = new ChronicleWatcher
+        {
+            BoomRatio = state.BoomRatio,
+            CollapseRatio = state.CollapseRatio,
+            Cooldown = state.Cooldown,
+            BarrenCooldown = state.BarrenCooldown,
+            WorldScaleRegions = state.WorldScaleRegions,
+        };
+        foreach ((string key, int year) in state.LastReported)
+        {
+            if (string.IsNullOrWhiteSpace(key) || year < 1)
+                throw new ArgumentException("年代記の最終報告状態が不正です。", nameof(state));
+            restored._lastReported.Add(key, year);
+        }
+        foreach (string regionId in state.BarrenRegions)
+        {
+            if (string.IsNullOrWhiteSpace(regionId) || !restored._barrenRegions.Add(regionId))
+                throw new ArgumentException("荒廃地域の保存状態が空または重複しています。", nameof(state));
+        }
+        return restored;
+    }
+
     private readonly record struct Candidate(
         EventKind Kind,
         string Tag,
@@ -39,7 +90,11 @@ public sealed class ChronicleWatcher
         string? SpeciesName,
         string RegionId,
         string RegionName,
-        double Magnitude);
+        double Magnitude,
+        double Population,
+        double BaselinePopulation,
+        int StarvingSpeciesCount,
+        int ConsumerSpeciesCount);
 
     public void Inspect(WorldState world)
     {
@@ -74,13 +129,15 @@ public sealed class ChronicleWatcher
             {
                 candidates.Add(new Candidate(
                     EventKind.PopulationBoom, "boom", sp.Id, sp.Name,
-                    region.Id, region.Name, ratio / BoomRatio));
+                    region.Id, region.Name, ratio / BoomRatio,
+                    pop.Count, pop.Baseline, 0, 0));
             }
             else if (ratio < CollapseRatio && pop.Baseline > floor)
             {
                 candidates.Add(new Candidate(
                     EventKind.PopulationCollapse, "collapse", sp.Id, sp.Name,
-                    region.Id, region.Name, CollapseRatio / Math.Max(ratio, 0.01)));
+                    region.Id, region.Name, CollapseRatio / Math.Max(ratio, 0.01),
+                    pop.Count, pop.Baseline, 0, 0));
             }
         }
     }
@@ -102,7 +159,8 @@ public sealed class ChronicleWatcher
         {
             candidates.Add(new Candidate(
                 EventKind.Famine, "famine", null, null,
-                region.Id, region.Name, (double)starving / total));
+                region.Id, region.Name, (double)starving / total,
+                0.0, 0.0, starving, total));
         }
     }
 
@@ -133,10 +191,20 @@ public sealed class ChronicleWatcher
                         $"{items.Count}つの地で獣が飢えている。",
                 };
 
+                EventCause cause = CauseOf(first.Kind);
+                EventSubject subject = first.SpeciesId is null
+                    ? new MultiRegionEventSubject(items.Select(i => i.RegionId).ToArray())
+                    : new MultiRegionSpeciesEventSubject(
+                        items.Select(i => i.RegionId).ToArray(),
+                        first.SpeciesId);
+                EventMetrics metrics = MetricsOf(items);
+
                 world.Chronicle.Record(
                     world.Clock, first.Kind, text + suffix,
-                    severity: Math.Clamp(0.75 + magnitude * 0.05, 0.75, 1.0),
-                    speciesId: first.SpeciesId);
+                    cause,
+                    subject,
+                    metrics,
+                    severity: Math.Clamp(0.75 + magnitude * 0.05, 0.75, 1.0));
                 continue;
             }
 
@@ -155,13 +223,52 @@ public sealed class ChronicleWatcher
                         $"{item.RegionName}一帯で獣が飢えている。狩れるものが残っていない。",
                 };
 
+                EventCause cause = CauseOf(item.Kind);
+                EventSubject subject = item.SpeciesId is null
+                    ? new RegionEventSubject(item.RegionId)
+                    : new RegionalSpeciesEventSubject(item.RegionId, item.SpeciesId);
+                EventMetrics metrics = MetricsOf([item]);
+
                 world.Chronicle.Record(
                     world.Clock, item.Kind, text + suffix,
-                    severity: Math.Clamp(0.5 + item.Magnitude * 0.05, 0.5, 0.72),
-                    regionId: item.RegionId,
-                    speciesId: item.SpeciesId);
+                    cause,
+                    subject,
+                    metrics,
+                    severity: Math.Clamp(0.5 + item.Magnitude * 0.05, 0.5, 0.72));
             }
         }
+    }
+
+    private static EventCause CauseOf(EventKind kind) => kind switch
+    {
+        EventKind.PopulationBoom => EventCause.PopulationAboveBaseline,
+        EventKind.PopulationCollapse => EventCause.PopulationBelowBaseline,
+        EventKind.Famine => EventCause.WidespreadStarvation,
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
+    };
+
+    private static EventMetrics MetricsOf(IReadOnlyList<Candidate> items)
+    {
+        var first = items[0];
+
+        if (first.Kind == EventKind.Famine)
+        {
+            int starving = items.Sum(i => i.StarvingSpeciesCount);
+            int consumers = items.Sum(i => i.ConsumerSpeciesCount);
+            return new FamineMetrics(
+                starving,
+                consumers,
+                consumers > 0 ? (double)starving / consumers : 0.0,
+                items.Count);
+        }
+
+        double population = items.Sum(i => i.Population);
+        double baseline = items.Sum(i => i.BaselinePopulation);
+        return new PopulationTrendMetrics(
+            population,
+            baseline,
+            baseline > 0.0 ? population / baseline : 0.0,
+            items.Count);
     }
 
     /// <summary>
@@ -208,8 +315,13 @@ public sealed class ChronicleWatcher
                 world.Clock,
                 EventKind.Barrens,
                 $"{region.Name}から緑が失われた。裸の土が広がっている。",
-                severity: 0.9,
-                regionId: region.Id);
+                EventCause.ProducerBiomassCollapse,
+                new RegionEventSubject(region.Id),
+                new BarrensMetrics(
+                    producerBiomass,
+                    producerBaseline,
+                    producerBiomass / producerBaseline),
+                severity: 0.9);
         }
         else if (!barren && producerBiomass > producerBaseline * 0.5)
         {

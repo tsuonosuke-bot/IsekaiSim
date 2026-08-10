@@ -2,6 +2,8 @@ using IsekaiSim.Core.Sim;
 
 namespace IsekaiSim.Core.Chronicle;
 
+public sealed record ChronicleState(int SuppressBeforeYear, ChronicleEvent[] Events);
+
 /// <summary>世界に起きたことの記録。歴史そのもの。</summary>
 public sealed class Chronicle
 {
@@ -17,6 +19,8 @@ public sealed class Chronicle
 
     public void Record(ChronicleEvent e)
     {
+        ArgumentNullException.ThrowIfNull(e);
+        ChronicleEventValidator.Validate(e);
         if (e.Year <= SuppressBeforeYear) return;
         _events.Add(e);
     }
@@ -25,9 +29,10 @@ public sealed class Chronicle
         WorldClock clock,
         EventKind kind,
         string text,
-        double severity = 0.5,
-        string? regionId = null,
-        string? speciesId = null)
+        EventCause cause,
+        EventSubject subject,
+        EventMetrics metrics,
+        double severity = 0.5)
     {
         Record(new ChronicleEvent
         {
@@ -35,10 +40,30 @@ public sealed class Chronicle
             Season = clock.Season,
             Kind = kind,
             Text = text,
+            Cause = cause,
+            Subject = subject,
+            Metrics = metrics,
             Severity = severity,
-            RegionId = regionId,
-            SpeciesId = speciesId,
         });
+    }
+
+    public ChronicleState CaptureState() => new(SuppressBeforeYear, _events.ToArray());
+
+    public void RestoreState(ChronicleState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        if (state.SuppressBeforeYear < 0 || state.Events is null)
+            throw new ArgumentException("年代記の保存状態が不正です。", nameof(state));
+        foreach (ChronicleEvent? chronicleEvent in state.Events)
+        {
+            if (chronicleEvent is null)
+                throw new ArgumentException("年代記にnullイベントが含まれています。", nameof(state));
+            ChronicleEventValidator.Validate(chronicleEvent);
+        }
+
+        SuppressBeforeYear = state.SuppressBeforeYear;
+        _events.Clear();
+        _events.AddRange(state.Events);
     }
 
     public IEnumerable<ChronicleEvent> Significant(double minSeverity) =>

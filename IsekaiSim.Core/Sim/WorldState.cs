@@ -16,7 +16,19 @@ public sealed class WorldState
     public required WorldMap Map { get; init; }
     public required IReadOnlyDictionary<string, SpeciesDefinition> Species { get; init; }
     public required WorldClock Clock { get; init; }
-    public required GameRandom Rng { get; init; }
+    public required RandomStreams RandomStreams { get; init; }
+
+    /// <summary>
+    /// この世界を組み立てたマスターデータ一式のSHA-256。
+    /// セーブ再開時に、同じIDでも内容が変わったマスターを拒否するために使う。
+    /// </summary>
+    public required string ContentFingerprint { get; init; }
+
+    /// <summary>
+    /// 生態系専用の乱数源。互換性のため残しているが、新しいシステムは
+    /// <see cref="RandomStreams"/> から用途別ストリームを取得する。
+    /// </summary>
+    public GameRandom Rng => RandomStreams.Ecology;
     public required ClimateSystem Climate { get; init; }
     public required Chronicle.Chronicle Chronicle { get; init; }
 

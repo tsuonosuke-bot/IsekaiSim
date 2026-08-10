@@ -2,6 +2,13 @@ using IsekaiSim.Core.Chronicle;
 
 namespace IsekaiSim.Core.Sim;
 
+public sealed record BlightSystemState(
+    double DeepeningRate,
+    double SpreadRate,
+    double RecoveryRate,
+    double FertilityErosion,
+    string[] AnnouncedRegions);
+
 /// <summary>
 /// 枯死圏の拡大。
 ///
@@ -36,6 +43,41 @@ public sealed class BlightSystem
     public BlightSystem(GameRandom rng)
     {
         _rng = rng;
+    }
+
+    public BlightSystemState CaptureState() => new(
+        DeepeningRate,
+        SpreadRate,
+        RecoveryRate,
+        FertilityErosion,
+        _announced.OrderBy(id => id, StringComparer.Ordinal).ToArray());
+
+    public static BlightSystem FromState(GameRandom rng, BlightSystemState state)
+    {
+        ArgumentNullException.ThrowIfNull(rng);
+        ArgumentNullException.ThrowIfNull(state);
+        if (!double.IsFinite(state.DeepeningRate) || state.DeepeningRate < 0.0 ||
+            !double.IsFinite(state.SpreadRate) || state.SpreadRate < 0.0 ||
+            !double.IsFinite(state.RecoveryRate) || state.RecoveryRate < 0.0 ||
+            !double.IsFinite(state.FertilityErosion) || state.FertilityErosion < 0.0 ||
+            state.AnnouncedRegions is null)
+        {
+            throw new ArgumentException("枯死システムの保存状態が不正です。", nameof(state));
+        }
+
+        var restored = new BlightSystem(rng)
+        {
+            DeepeningRate = state.DeepeningRate,
+            SpreadRate = state.SpreadRate,
+            RecoveryRate = state.RecoveryRate,
+            FertilityErosion = state.FertilityErosion,
+        };
+        foreach (string regionId in state.AnnouncedRegions)
+        {
+            if (string.IsNullOrWhiteSpace(regionId) || !restored._announced.Add(regionId))
+                throw new ArgumentException("枯死通知済み地域が空または重複しています。", nameof(state));
+        }
+        return restored;
     }
 
     public void AdvanceYear(WorldState world)
@@ -87,8 +129,10 @@ public sealed class BlightSystem
                     world.Clock,
                     EventKind.BlightSpread,
                     $"{region.Name}の土が変わり始めた。草の伸びが鈍い。",
-                    severity: 0.7,
-                    regionId: region.Id);
+                    EventCause.BlightThresholdCrossed,
+                    new RegionEventSubject(region.Id),
+                    new BlightMetrics(before, region.BlightLevel, NoticeThreshold),
+                    severity: 0.7);
             }
 
             if (before >= NoticeThreshold && region.BlightLevel < NoticeThreshold * 0.5)
@@ -98,8 +142,10 @@ public sealed class BlightSystem
                     world.Clock,
                     EventKind.BlightSpread,
                     $"{region.Name}に緑が戻り始めた。土が息を吹き返している。",
-                    severity: 0.7,
-                    regionId: region.Id);
+                    EventCause.BlightThresholdRecovered,
+                    new RegionEventSubject(region.Id),
+                    new BlightMetrics(before, region.BlightLevel, NoticeThreshold * 0.5),
+                    severity: 0.7);
             }
         }
     }

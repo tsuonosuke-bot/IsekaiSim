@@ -48,6 +48,21 @@ public sealed class PopulationState
         LastImmigrants = PendingImmigrants;
     }
 
+    internal void RestoreFlows(
+        double births,
+        double deaths,
+        double predationLoss,
+        double emigrants,
+        double immigrants)
+    {
+        LastBirths = births;
+        LastDeaths = deaths;
+        LastPredationLoss = predationLoss;
+        LastEmigrants = emigrants;
+        LastImmigrants = immigrants;
+        ClearPending();
+    }
+
     public void UpdateBaseline(double alpha = 0.02)
     {
         if (Baseline <= 0.0)

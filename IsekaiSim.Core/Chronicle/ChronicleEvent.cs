@@ -32,9 +32,26 @@ public sealed class ChronicleEvent
     public required Season Season { get; init; }
     public required EventKind Kind { get; init; }
     public required string Text { get; init; }
+    public required EventCause Cause { get; init; }
+    public required EventSubject Subject { get; init; }
+    public required EventMetrics Metrics { get; init; }
 
-    public string? RegionId { get; init; }
-    public string? SpeciesId { get; init; }
+    /// <summary>従来の単一地域参照。複数地域または世界対象なら null。</summary>
+    public string? RegionId => Subject switch
+    {
+        RegionEventSubject subject => subject.RegionId,
+        RegionalSpeciesEventSubject subject => subject.RegionId,
+        _ => null,
+    };
+
+    /// <summary>従来の種参照。種を対象にしない出来事なら null。</summary>
+    public string? SpeciesId => Subject switch
+    {
+        SpeciesEventSubject subject => subject.SpeciesId,
+        RegionalSpeciesEventSubject subject => subject.SpeciesId,
+        MultiRegionSpeciesEventSubject subject => subject.SpeciesId,
+        _ => null,
+    };
 
     /// <summary>重大さ (0.0〜1.0)。年代記を要約するときの足切りに使う。</summary>
     public double Severity { get; init; } = 0.5;

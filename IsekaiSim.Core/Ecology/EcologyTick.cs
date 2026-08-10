@@ -344,9 +344,11 @@ public static class EcologyTick
             double actual = Math.Min(rise * unitMass, region.Nutrients * 0.02);
             if (actual <= 0.0) continue;
 
-            bool wasAbsent = pop.Count < species.ExtinctionThreshold;
+            double populationBefore = pop.Count;
+            double arrivingPopulation = actual / unitMass;
+            bool wasAbsent = populationBefore < species.ExtinctionThreshold;
 
-            pop.Count += actual / unitMass;
+            pop.Count += arrivingPopulation;
             region.Nutrients -= actual;
 
             if (wasAbsent && pop.Count >= species.ExtinctionThreshold * 2.0 && species.Notable)
@@ -356,9 +358,13 @@ public static class EcologyTick
                     world.Clock,
                     Chronicle.EventKind.Arrival,
                     $"{region.Name}で{species.Name}が起き上がった。土が死者を返し始めている。",
-                    severity: 0.85,
-                    regionId: region.Id,
-                    speciesId: species.Id);
+                    Chronicle.EventCause.UndeadAnimation,
+                    new Chronicle.RegionalSpeciesEventSubject(region.Id, species.Id),
+                    new Chronicle.ArrivalMetrics(
+                        Chronicle.ArrivalMechanism.UndeadAnimation,
+                        arrivingPopulation,
+                        pop.Count),
+                    severity: 0.85);
             }
         }
     }
@@ -417,9 +423,13 @@ public static class EcologyTick
                     world.Clock,
                     Chronicle.EventKind.Arrival,
                     $"{to.Name}に{species.Name}が入り込んだ。",
-                    severity: species.Notable ? 0.5 : 0.2,
-                    regionId: to.Id,
-                    speciesId: species.Id);
+                    Chronicle.EventCause.Migration,
+                    new Chronicle.RegionalSpeciesEventSubject(to.Id, species.Id),
+                    new Chronicle.ArrivalMetrics(
+                        Chronicle.ArrivalMechanism.Migration,
+                        count,
+                        pop.Count),
+                    severity: species.Notable ? 0.5 : 0.2);
             }
         }
     }
@@ -473,6 +483,11 @@ public static class EcologyTick
         // 世界がまだ組み上がっている最中は、誰も永久には失われない
         if (world.Clock.Year <= world.SettlingUntilYear) return;
 
+        var globalCountsBefore = world.Species.Keys.ToDictionary(
+            speciesId => speciesId,
+            world.GlobalCountOf);
+        var returnedBiomassBySpecies = new Dictionary<string, double>();
+
         foreach (var region in world.Map.Regions)
         {
             foreach (var pop in region.Populations.Values)
@@ -480,7 +495,11 @@ public static class EcologyTick
                 if (pop.Count <= 0.0 || pop.Count >= pop.Species.ExtinctionThreshold) continue;
 
                 // 個体数が閾値を割った群れは、もう群れとして成立しない。
-                region.ReturnToNutrients(pop.Biomass);
+                double populationBefore = pop.Count;
+                double biomassReturned = pop.Biomass;
+                region.ReturnToNutrients(biomassReturned);
+                returnedBiomassBySpecies[pop.Species.Id] =
+                    returnedBiomassBySpecies.GetValueOrDefault(pop.Species.Id) + biomassReturned;
                 pop.Count = 0.0;
                 pop.Satiation = 0.0;
 
@@ -504,9 +523,16 @@ public static class EcologyTick
                         world.Clock,
                         Chronicle.EventKind.LocalExtinction,
                         text,
-                        severity: 0.6,
-                        regionId: region.Id,
-                        speciesId: pop.Species.Id);
+                        pop.Species.Role == TrophicRole.Undead
+                            ? Chronicle.EventCause.UndeadDecay
+                            : Chronicle.EventCause.PopulationBelowViability,
+                        new Chronicle.RegionalSpeciesEventSubject(region.Id, pop.Species.Id),
+                        new Chronicle.ExtinctionMetrics(
+                            populationBefore,
+                            PopulationAfter: 0.0,
+                            biomassReturned,
+                            Permanent: false),
+                        severity: 0.6);
                 }
             }
         }
@@ -525,8 +551,14 @@ public static class EcologyTick
                 world.Clock,
                 Chronicle.EventKind.GlobalExtinction,
                 $"{species.Name}が世界から絶えた。二度と戻らない。",
-                severity: 1.0,
-                speciesId: species.Id);
+                Chronicle.EventCause.PopulationBelowViability,
+                new Chronicle.SpeciesEventSubject(species.Id),
+                new Chronicle.ExtinctionMetrics(
+                    globalCountsBefore.GetValueOrDefault(species.Id),
+                    PopulationAfter: 0.0,
+                    returnedBiomassBySpecies.GetValueOrDefault(species.Id),
+                    Permanent: true),
+                severity: 1.0);
         }
     }
 

@@ -31,6 +31,21 @@ public readonly struct ClimateState
     }
 }
 
+/// <summary>進行中の異常気象を保存するための状態。</summary>
+public sealed record ClimateAnomalyState(
+    string Name,
+    double TemperatureShift,
+    double RainfallShift,
+    int RemainingYears);
+
+/// <summary>気候システムの保存可能な状態。</summary>
+public sealed record ClimateSystemState(
+    double LongCyclePhase,
+    double LongCycleSpeed,
+    double GlobalTemperatureShift,
+    double GlobalRainfallShift,
+    ClimateAnomalyState? ActiveAnomaly);
+
 /// <summary>
 /// 世界規模の気候変動。数十年スケールのうねりと、突発的な異常気象を持つ。
 /// これが年代記に「時代」を生む主要因のひとつ。
@@ -41,7 +56,7 @@ public sealed class ClimateSystem
 
     /// <summary>長周期のうねり（小氷期・温暖期）。</summary>
     private double _longCyclePhase;
-    private readonly double _longCycleSpeed;
+    private double _longCycleSpeed;
 
     /// <summary>現在進行中の異常気象。</summary>
     public ClimateAnomaly? ActiveAnomaly { get; private set; }
@@ -85,6 +100,43 @@ public sealed class ClimateSystem
         GlobalRainfallShift = cycleRain + (ActiveAnomaly?.RainfallShift ?? 0.0);
 
         return started;
+    }
+
+    public ClimateSystemState CaptureState() => new(
+        _longCyclePhase,
+        _longCycleSpeed,
+        GlobalTemperatureShift,
+        GlobalRainfallShift,
+        ActiveAnomaly is null
+            ? null
+            : new ClimateAnomalyState(
+                ActiveAnomaly.Name,
+                ActiveAnomaly.TemperatureShift,
+                ActiveAnomaly.RainfallShift,
+                ActiveAnomaly.RemainingYears));
+
+    public void RestoreState(ClimateSystemState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        if (!double.IsFinite(state.LongCyclePhase) ||
+            !double.IsFinite(state.LongCycleSpeed) || state.LongCycleSpeed <= 0.0 ||
+            !double.IsFinite(state.GlobalTemperatureShift) ||
+            !double.IsFinite(state.GlobalRainfallShift))
+        {
+            throw new ArgumentException("気候状態に不正な数値があります。", nameof(state));
+        }
+
+        _longCyclePhase = state.LongCyclePhase;
+        _longCycleSpeed = state.LongCycleSpeed;
+        GlobalTemperatureShift = state.GlobalTemperatureShift;
+        GlobalRainfallShift = state.GlobalRainfallShift;
+        ActiveAnomaly = state.ActiveAnomaly is null
+            ? null
+            : new ClimateAnomaly(
+                state.ActiveAnomaly.Name,
+                state.ActiveAnomaly.TemperatureShift,
+                state.ActiveAnomaly.RainfallShift,
+                state.ActiveAnomaly.RemainingYears);
     }
 
     private ClimateAnomaly RollAnomaly()

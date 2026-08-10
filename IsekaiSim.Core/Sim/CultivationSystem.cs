@@ -3,6 +3,11 @@ using IsekaiSim.Core.Ecology;
 
 namespace IsekaiSim.Core.Sim;
 
+public sealed record CultivationSystemState(
+    double ClearingRate,
+    double FallowRate,
+    Dictionary<string, int> AnnouncedSteps);
+
 /// <summary>
 /// 開墾と荒廃。文明が地図を塗り替える速さ。
 ///
@@ -22,6 +27,35 @@ public sealed class CultivationSystem
     private const double NoticeStep = 0.25;
 
     private readonly Dictionary<string, int> _announced = new();
+
+    public CultivationSystemState CaptureState() => new(
+        ClearingRate,
+        FallowRate,
+        new Dictionary<string, int>(_announced, StringComparer.Ordinal));
+
+    public static CultivationSystem FromState(CultivationSystemState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        if (!double.IsFinite(state.ClearingRate) || state.ClearingRate < 0.0 ||
+            !double.IsFinite(state.FallowRate) || state.FallowRate < 0.0 ||
+            state.AnnouncedSteps is null)
+        {
+            throw new ArgumentException("耕作システムの保存状態が不正です。", nameof(state));
+        }
+
+        var restored = new CultivationSystem
+        {
+            ClearingRate = state.ClearingRate,
+            FallowRate = state.FallowRate,
+        };
+        foreach ((string regionId, int step) in state.AnnouncedSteps)
+        {
+            if (string.IsNullOrWhiteSpace(regionId))
+                throw new ArgumentException("耕作通知済み地域が空です。", nameof(state));
+            restored._announced.Add(regionId, step);
+        }
+        return restored;
+    }
 
     public void AdvanceYear(WorldState world)
     {
@@ -65,7 +99,9 @@ public sealed class CultivationSystem
             world.Clock,
             step > previous ? EventKind.Cultivated : EventKind.Abandoned,
             text,
-            severity: 0.75,
-            regionId: region.Id);
+            step > previous ? EventCause.CultivationExpanded : EventCause.CultivationAbandoned,
+            new RegionEventSubject(region.Id),
+            new CultivationMetrics(before, region.Cultivation, NoticeStep),
+            severity: 0.75);
     }
 }
